@@ -4,6 +4,7 @@
 export type GeneratedDatasetName =
   | "ammo"
   | "apparel_items"
+  | "assault_scope"
   | "auxiliary"
   | "backpacks"
   | "barrels"
@@ -52,6 +53,7 @@ export type GeneratedDatasetName =
   | "hideout_modules"
   | "household_item"
   | "intels"
+  | "iron_sight"
   | "items"
   | "jewellery"
   | "keycards"
@@ -62,6 +64,7 @@ export type GeneratedDatasetName =
   | "loot_containers"
   | "loot_items"
   | "magazines"
+  | "magnifier"
   | "main_task"
   | "medical"
   | "military_equipment"
@@ -78,6 +81,7 @@ export type GeneratedDatasetName =
   | "provisions"
   | "reading_intel"
   | "rear_iron_sights"
+  | "receiver"
   | "regions"
   | "removed_content"
   | "repair_kits"
@@ -139,6 +143,22 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "player_level": ["string"],
     "requirements": ["string"]
+  } },
+  "assault_scope": { count: 16, fields: {
+    "buy_price": ["string"],
+    "ergonomics": ["string"],
+    "id": ["string"],
+    "image": ["string"],
+    "magnification": ["string"],
+    "manufacturer": ["string"],
+    "name": ["string"],
+    "numeric_values": ["object"],
+    "sighting_range": ["string"],
+    "size_change_horizontal": ["string"],
+    "size_change_vertical": ["string"],
+    "sold_by": ["string"],
+    "type": ["string"],
+    "weight": ["string"]
   } },
   "auxiliary": { count: 11, fields: {
     "buy_price": ["string"],
@@ -270,7 +290,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "vendor": ["string"]
   } },
-  "collimators": { count: 20, fields: {
+  "collimators": { count: 52, fields: {
     "buy_price": ["string"],
     "id": ["string"],
     "image": ["string"],
@@ -279,9 +299,9 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "numeric_values": ["object"],
     "sighting_range": ["string"],
+    "size_change_vertical": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
-    "weapon_handling": ["string"],
     "weight": ["string"]
   } },
   "containers": { count: 28, fields: {
@@ -301,7 +321,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "contract": { count: 40, fields: {
+  "contract": { count: 42, fields: {
     "alternate": ["string"],
     "briefing": ["string"],
     "id": ["string"],
@@ -575,7 +595,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "handguards": { count: 145, fields: {
+  "handguards": { count: 143, fields: {
     "buy_price": ["string"],
     "ergonomics": ["string"],
     "id": ["string"],
@@ -587,7 +607,6 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "size_change_horizontal": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
-    "weapon_handling": ["string"],
     "weight": ["string"]
   } },
   "hat": { count: 34, fields: {
@@ -693,6 +712,18 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "numeric_values": ["object"],
     "source": ["string"],
+    "type": ["string"],
+    "weight": ["string"]
+  } },
+  "iron_sight": { count: 91, fields: {
+    "buy_price": ["string"],
+    "id": ["string"],
+    "image": ["string"],
+    "manufacturer": ["string"],
+    "name": ["string"],
+    "numeric_values": ["object"],
+    "sighting_range": ["string"],
+    "sold_by": ["string"],
     "type": ["string"],
     "weight": ["string"]
   } },
@@ -805,10 +836,10 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "sell_price_source": ["string"],
     "weight": ["string"]
   } },
-  "magazines": { count: 51, fields: {
-    "accepted_ammunition": ["string"],
+  "magazines": { count: 120, fields: {
     "buy_price": ["string"],
     "caliber": ["string"],
+    "capacity": ["string"],
     "id": ["string"],
     "image": ["string"],
     "manufacturer": ["string"],
@@ -821,7 +852,18 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "main_task": { count: 28, fields: {
+  "magnifier": { count: 10, fields: {
+    "buy_price": ["string"],
+    "id": ["string"],
+    "magnification": ["string"],
+    "manufacturer": ["string"],
+    "name": ["string"],
+    "numeric_values": ["object"],
+    "sold_by": ["string"],
+    "type": ["string"],
+    "weight": ["string"]
+  } },
+  "main_task": { count: 29, fields: {
     "alternate": ["string"],
     "briefing": ["string"],
     "id": ["string"],
@@ -898,7 +940,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "sold_by_source": ["string"],
     "weight": ["string"]
   } },
-  "mounts": { count: 53, fields: {
+  "mounts": { count: 110, fields: {
     "buy_price": ["string"],
     "id": ["string"],
     "image": ["string"],
@@ -909,7 +951,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "muzzle_devices": { count: 45, fields: {
+  "muzzle_devices": { count: 76, fields: {
     "accuracy_modifier": ["string"],
     "buy_price": ["string"],
     "id": ["string"],
@@ -918,6 +960,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "muzzle_device_efficiency": ["string"],
     "name": ["string"],
     "numeric_values": ["object"],
+    "size_change_horizontal": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
     "weight": ["string"]
@@ -951,7 +994,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "type": ["string"]
   } },
-  "pistol_grips": { count: 26, fields: {
+  "pistol_grips": { count: 90, fields: {
     "buy_price": ["string"],
     "ergonomics": ["string"],
     "id": ["string"],
@@ -961,7 +1004,6 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "numeric_values": ["object"],
     "recoil_control": ["string"],
     "size_change_vertical": ["string"],
-    "slot": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
     "weapon_handling": ["string"],
@@ -1038,7 +1080,20 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "weapon_handling": ["string"],
     "weight": ["string"]
   } },
-  "regions": { count: 12, fields: {
+  "receiver": { count: 40, fields: {
+    "buy_price": ["string"],
+    "id": ["string"],
+    "image": ["string"],
+    "manufacturer": ["string"],
+    "name": ["string"],
+    "numeric_values": ["object"],
+    "size_change_horizontal": ["string"],
+    "size_change_vertical": ["string"],
+    "sold_by": ["string"],
+    "type": ["string"],
+    "weight": ["string"]
+  } },
+  "regions": { count: 13, fields: {
     "description": ["string"],
     "id": ["string"],
     "image": ["string"],
@@ -1047,7 +1102,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "tier": ["string"]
   } },
-  "removed_content": { count: 31, fields: {
+  "removed_content": { count: 37, fields: {
     "charges": ["string"],
     "duration": ["string"],
     "effect": ["string"],
@@ -1099,7 +1154,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "scopes": { count: 12, fields: {
+  "scopes": { count: 15, fields: {
     "buy_price": ["string"],
     "ergonomics": ["string"],
     "id": ["string"],
@@ -1109,8 +1164,6 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "numeric_values": ["object"],
     "sighting_range": ["string"],
-    "size_change_horizontal": ["string"],
-    "size_change_vertical": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
     "weapon_handling": ["string"],
@@ -1133,7 +1186,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "task_type": ["string"],
     "vendor": ["string"]
   } },
-  "slides": { count: 12, fields: {
+  "slides": { count: 26, fields: {
     "buy_price": ["string"],
     "id": ["string"],
     "image": ["string"],
@@ -1163,19 +1216,17 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "weight": ["string"],
     "weight_source": ["string"]
   } },
-  "stock_adapters": { count: 9, fields: {
+  "stock_adapters": { count: 19, fields: {
     "buy_price": ["string"],
     "id": ["string"],
-    "image": ["string"],
     "manufacturer": ["string"],
     "name": ["string"],
     "numeric_values": ["object"],
-    "size_change_horizontal": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
     "weight": ["string"]
   } },
-  "stocks": { count: 57, fields: {
+  "stocks": { count: 164, fields: {
     "buy_price": ["string"],
     "ergonomics": ["string"],
     "id": ["string"],
@@ -1185,18 +1236,15 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "numeric_values": ["object"],
     "recoil_control": ["string"],
     "size_change_horizontal": ["string"],
-    "size_change_vertical": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
     "weapon_handling": ["string"],
     "weight": ["string"]
   } },
-  "suppressors": { count: 23, fields: {
-    "accuracy": ["string"],
+  "suppressors": { count: 49, fields: {
     "accuracy_modifier": ["string"],
     "buy_price": ["string"],
     "ergonomics": ["string"],
-    "grid_size": ["string"],
     "id": ["string"],
     "image": ["string"],
     "loudness_reduction": ["string"],
@@ -1205,14 +1253,14 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "name": ["string"],
     "numeric_values": ["object"],
     "size_change_horizontal": ["string"],
-    "slot": ["string"],
     "sold_by": ["string"],
     "type": ["string"],
     "weapon_handling": ["string"],
     "weight": ["string"]
   } },
-  "tactical_devices": { count: 12, fields: {
+  "tactical_devices": { count: 28, fields: {
     "buy_price": ["string"],
+    "ergonomics": ["string"],
     "id": ["string"],
     "image": ["string"],
     "manufacturer": ["string"],
@@ -1221,7 +1269,6 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "numeric_values": ["object"],
     "sold_by": ["string"],
     "type": ["string"],
-    "weapon_handling": ["string"],
     "weight": ["string"]
   } },
   "task_guides": { count: 4, fields: {
@@ -1245,7 +1292,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "weight": ["string"],
     "weight_source": ["string"]
   } },
-  "tasks": { count: 271, fields: {
+  "tasks": { count: 272, fields: {
     "alternate": ["string"],
     "briefing": ["string"],
     "faction": ["string"],
@@ -1277,7 +1324,7 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "tools": { count: 8, fields: {
+  "tools": { count: 5, fields: {
     "buy_price": ["string"],
     "grid_size": ["string"],
     "id": ["string"],
@@ -1340,13 +1387,13 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "type": ["string"],
     "weight": ["string"]
   } },
-  "vendor_stock": { count: 687, fields: {
+  "vendor_stock": { count: 878, fields: {
     "buy_price": ["string"],
     "category": ["string"],
     "id": ["string"],
     "item": ["string"],
     "name": ["string"],
-    "rank": ["null","number"],
+    "rank": ["number"],
     "type": ["string"],
     "vendor": ["string"]
   } },

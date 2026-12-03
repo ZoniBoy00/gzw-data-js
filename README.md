@@ -6,7 +6,7 @@
 
 A zero-dependency, typed JavaScript/TypeScript client for the free [Gray Zone Warfare API](https://gzw-data.dev/). Build weapons databases, mission trackers, loot tools, Discord bots and dashboards without managing an API key. See the [online SDK guide](https://gzw-data.dev/docs/sdk/) for the quick start, dynamic dataset discovery, and type-checked integration examples.
 
-- Node.js 22+ and modern browsers (current release `0.9.7`). Published `0.7.3` remains compatible with Node.js 18+.
+- Node.js 22+ and modern browsers (current release `0.9.8`). Published `0.7.3` remains compatible with Node.js 18+.
 - TypeScript declarations included
 - Abortable requests and async pagination
 - Retry handling for rate limits, server errors and transient network failures
@@ -22,6 +22,11 @@ A zero-dependency, typed JavaScript/TypeScript client for the free [Gray Zone Wa
 - API data refreshed by the public scraper workflow
 
 ## Changelog
+
+### 0.9.8 — new dataset snapshot (December 2026)
+
+- Add the new `assault_scope`, `iron_sight`, `magnifier` and `receiver` datasets to the generated autocomplete snapshot and refresh the fields of several attachment datasets. Fields such as `weapon_handling`, `slot` and `accepted_ammunition` are no longer present in some datasets; they were never required.
+- The runtime already served the new datasets through `dataset(name)`; no runtime behavior change in the client.
 
 ### 0.9.7 — autocomplete snapshot refresh (November 2026)
 
