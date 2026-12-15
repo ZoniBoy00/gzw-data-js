@@ -14,13 +14,17 @@ if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
   throw new Error("Usage: node scripts/published-smoke.mjs <version>");
 }
 
+// The registry can take several minutes to show a fresh version (0.9.8 and 0.9.9 needed about 3.5 minutes), so wait up to 6 minutes by default.
+const maxAttempts = Number(process.env.GZW_SMOKE_ATTEMPTS ?? 36);
+const retryDelayMs = Number(process.env.GZW_SMOKE_DELAY_MS ?? 10_000);
+
 const temp = mkdtempSync(resolve(tmpdir(), "gzw-data-client-published-"));
 
 try {
   npm(["init", "-y"], { cwd: temp, stdio: "ignore" });
   const installArgs = ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--prefer-online", `${packageName}@${version}`];
   let installed = false;
-  for (let attempt = 1; attempt <= 12; attempt += 1) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
       const output = npm(installArgs, { cwd: temp, encoding: "utf8" });
       process.stdout.write(output);
@@ -28,12 +32,12 @@ try {
       break;
     } catch (error) {
       const output = `${error.stdout ?? ""}\n${error.stderr ?? ""}`;
-      if (!/\b(?:E404|ETARGET)\b/.test(output) || attempt === 12) {
+      if (!/\b(?:E404|ETARGET)\b/.test(output) || attempt === maxAttempts) {
         process.stderr.write(output);
         throw error;
       }
-      console.log(`npm registry propagation check ${attempt}/12: ${packageName}@${version} is not visible yet`);
-      await delay(10_000);
+      console.log(`npm registry propagation check ${attempt}/${maxAttempts}: ${packageName}@${version} is not visible yet`);
+      await delay(retryDelayMs);
     }
   }
   assert.equal(installed, true, `npm install did not complete for ${packageName}@${version}`);
