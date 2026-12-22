@@ -26,6 +26,7 @@ export type GeneratedDatasetName =
   | "drink"
   | "drinks"
   | "electronics"
+  | "event_content"
   | "evidence"
   | "experience_actions"
   | "experience_levels"
@@ -69,6 +70,7 @@ export type GeneratedDatasetName =
   | "medical"
   | "military_equipment"
   | "military_material"
+  | "miscellaneous"
   | "mortar_rounds"
   | "mounts"
   | "muzzle_devices"
@@ -417,6 +419,17 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "numeric_values": ["object"],
     "sell_price": ["string"],
     "sell_price_source": ["string"],
+    "type": ["string"],
+    "weight": ["string"]
+  } },
+  "event_content": { count: 3, fields: {
+    "grid_size": ["string"],
+    "id": ["string"],
+    "image": ["string"],
+    "manufacturer": ["string"],
+    "name": ["string"],
+    "numeric_values": ["object"],
+    "sell_price": ["string"],
     "type": ["string"],
     "weight": ["string"]
   } },
@@ -921,6 +934,17 @@ export const generatedDatasetInfo: Record<GeneratedDatasetName, GeneratedDataset
     "numeric_values": ["object"],
     "sell_price": ["string"],
     "sell_price_source": ["string"],
+    "type": ["string"],
+    "weight": ["string"]
+  } },
+  "miscellaneous": { count: 3, fields: {
+    "grid_size": ["string"],
+    "id": ["string"],
+    "image": ["string"],
+    "manufacturer": ["string"],
+    "name": ["string"],
+    "numeric_values": ["object"],
+    "sell_price": ["string"],
     "type": ["string"],
     "weight": ["string"]
   } },
